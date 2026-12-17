@@ -1,5 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Mail } from 'lucide-react';
+import fotoCarlos from './assets/images/depoimento_carlos_ramos_1797475520640.jpg';
+import fotoRafael from './assets/images/depoimento_rafael_teixeira_1797475521230.jpg';
+import fotoJorge from './assets/images/depoimento_jorge_ferreira_1797475519619.jpg';
 
 // ===== CONFIGURAÇÃO — TROQUE OS LINKS AQUI =====
 const CHECKOUT_BASICO   = "https://app.zuptos.com.br/checkout/2d8f55f1ea9b04d2";
@@ -34,9 +37,9 @@ const IMAGENS = {
 
 // ===== IMAGENS DOS DEPOIMENTOS (GERADAS LOCALMENTE) =====
 const FOTOS_DEPOIMENTOS = {
-  carlos: "/src/assets/images/depoimento_carlos_ramos_1797475520640.jpg",
-  rafael: "/src/assets/images/depoimento_rafael_teixeira_1797475521230.jpg",
-  jorge: "/src/assets/images/depoimento_jorge_ferreira_1797475519619.jpg",
+  carlos: fotoCarlos,
+  rafael: fotoRafael,
+  jorge: fotoJorge,
 };
 
 // Espaço reservado para o dono inserir pixels/eventos de rastreamento no futuro, se desejar.

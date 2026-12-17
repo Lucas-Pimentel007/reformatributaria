@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>60 Fichas Visuais da Nova Reforma Tributária para Oficinas</title>
+    <meta
+      name="description"
+      content="Material digital em PDF com 60 fichas visuais que traduzem a Nova Reforma Tributária (Lei Complementar 214/2025) para a realidade de uma oficina mecânica."
+    />
+    <meta property="og:title" content="60 Fichas Visuais da Nova Reforma Tributária para Oficinas" />
+    <meta
+      property="og:description"
+      content="Material digital em PDF com 60 fichas visuais que traduzem a Nova Reforma Tributária (Lei Complementar 214/2025) para a realidade de uma oficina mecânica."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      window.pixelId = "lt_px_5c07383940ce";
+      var a = document.createElement("script");
+      a.setAttribute("async", "");
+      a.setAttribute("defer", "");
+      a.setAttribute("src", "https://lowtrack.com.br/pixel.js");
+      document.head.appendChild(a);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var search = window.location.search;
+        if (!search || search.length < 2) return;
+
+        var incomingParams = new URLSearchParams(search);
+        var entries = [];
+        incomingParams.forEach(function (val, key) {
+          entries.push([key, val]);
+        });
+        if (!entries.length) return;
+
+        var skipScheme = /^(mailto:|tel:|javascript:|whatsapp:|#)/i;
+
+        function appendParams(rawUrl) {
+          if (!rawUrl || skipScheme.test(String(rawUrl).trim())) return rawUrl;
+          try {
+            var dest = new URL(rawUrl, window.location.href);
+            if (dest.protocol !== "http:" && dest.protocol !== "https:") return rawUrl;
+            for (var i = 0; i < entries.length; i++) {
+              var k = entries[i][0];
+              var v = entries[i][1];
+              if (!dest.searchParams.has(k)) {
+                dest.searchParams.set(k, v);
+              }
+            }
+            return dest.toString();
+          } catch (e) {
+            return rawUrl;
+          }
+        }
+
+        function syncElements() {
+          var links = document.querySelectorAll("a[href]");
+          for (var i = 0; i < links.length; i++) {
+            var a = links[i];
+            var href = a.getAttribute("href");
+            if (href) {
+              var updatedHref = appendParams(href);
+              if (updatedHref !== href) a.setAttribute("href", updatedHref);
+            }
+          }
+
+          var forms = document.querySelectorAll("form");
+          for (var j = 0; j < forms.length; j++) {
+            var form = forms[j];
+            var action = form.getAttribute("action");
+            if (action) {
+              var updatedAction = appendParams(action);
+              if (updatedAction !== action) form.setAttribute("action", updatedAction);
+            }
+            for (var p = 0; p < entries.length; p++) {
+              var key = entries[p][0];
+              var val = entries[p][1];
+              if (!form.querySelector('input[name="' + key.replace(/"/g, '\\"') + '"]')) {
+                var hidden = document.createElement("input");
+                hidden.type = "hidden";
+                hidden.name = key;
+                hidden.value = val;
+                form.appendChild(hidden);
+              }
+            }
+          }
+
+          var iframes = document.querySelectorAll("iframe[src]");
+          for (var m = 0; m < iframes.length; m++) {
+            var iframe = iframes[m];
+            var src = iframe.getAttribute("src");
+            if (src) {
+              var updatedSrc = appendParams(src);
+              if (updatedSrc !== src) iframe.setAttribute("src", updatedSrc);
+            }
+          }
+
+          var onclickEls = document.querySelectorAll("[onclick]");
+          for (var n = 0; n < onclickEls.length; n++) {
+            var el = onclickEls[n];
+            var handler = el.getAttribute("onclick");
+            if (handler && !el.dataset.ltParamsApplied) {
+              var rewritten = handler.replace(/(https?:\/\/[^\s'"]+)/g, function (match) {
+                return appendParams(match);
+              });
+              if (rewritten !== handler) {
+                el.setAttribute("onclick", rewritten);
+              }
+              el.dataset.ltParamsApplied = "1";
+            }
+          }
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", syncElements);
+        } else {
+          syncElements();
+        }
+
+        if (window.MutationObserver) {
+          new MutationObserver(syncElements).observe(document.documentElement, {
+            subtree: true,
+            childList: true,
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

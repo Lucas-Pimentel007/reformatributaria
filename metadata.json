@@ -1,0 +1,8 @@
+{
+  "name": "60 Fichas Visuais da Nova Reforma Tributária para Oficinas",
+  "description": "Material digital em PDF com 60 fichas visuais que traduzem a Nova Reforma Tributária (Lei Complementar 214/2025) para a realidade de uma oficina mecânica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,8 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Mail } from 'lucide-react';
-import fotoCarlos from './assets/images/depoimento_carlos_ramos_1797475520640.jpg';
-import fotoRafael from './assets/images/depoimento_rafael_teixeira_1797475521230.jpg';
-import fotoJorge from './assets/images/depoimento_jorge_ferreira_1797475519619.jpg';
+
+const FaqAccordion = lazy(() => import('./components/FaqAccordion'));
 
 // ===== CONFIGURAÇÃO — TROQUE OS LINKS AQUI =====
 const CHECKOUT_BASICO   = "https://app.zuptos.com.br/checkout/2d8f55f1ea9b04d2";
@@ -10,36 +9,43 @@ const CHECKOUT_POPUP    = "https://app.zuptos.com.br/checkout/526ca58901f08321";
 const CHECKOUT_COMPLETO = "https://app.zuptos.com.br/checkout/83b57f1974ed5f31";
 
 const IMAGENS = {
-  hero: "https://i.ibb.co/sdYVJm4V/FILE-6.webp",
-  ficha1: "https://i.ibb.co/ztF5jYc/FILE-9.webp",
-  ficha2: "https://i.ibb.co/MkNzqYsM/FILE-10.webp",
-  ficha3: "https://i.ibb.co/R44MWYh1/FILE-11.webp",
-  ficha4: "https://i.ibb.co/gFmR4f5v/FILE-12.webp",
-  ficha5: "https://i.ibb.co/dsYxNFmL/FILE-13.webp",
-  ficha6: "https://i.ibb.co/MTXVpdD/FILE-14.webp",
-  donoOficina: "https://i.ibb.co/wNdTpVV1/FILE-8.webp",
-  avatares: "https://i.ibb.co/qY0QBXq0/FILE.webp",
-  tudoReceber: "https://i.ibb.co/sdYVJm4V/FILE-6.webp",
-  bonus1: "https://i.ibb.co/G4gnrxB7/FILE-2.webp",
-  bonus2: "https://i.ibb.co/7Jpht2ck/FILE-4.webp",
-  bonus3: "https://i.ibb.co/MDKxrbyS/FILE.webp",
-  bonus4: "https://i.ibb.co/j9s5q9pb/FILE-3.webp",
-  bonus5: "https://i.ibb.co/Y7pYqnJg/FILE-5.webp",
-  bonus6: "https://i.ibb.co/d0tQPnFW/FILE-1.webp",
-  planoBasico: "https://i.ibb.co/YF0HTb39/FILE-7.webp",
-  planoCompleto: "https://i.ibb.co/sdYVJm4V/FILE-6.webp",
-  bannerCompleto: "https://i.ibb.co/twGfyK5j/AINDA-DA-TEMPO-DE.webp",
-  seloGarantia: "https://i.ibb.co/3mHqcydK/selo-garantia.webp",
-  passo1: "https://i.ibb.co/Ld0rs60B/i-ICONE-COMPRA.webp",
-  passo2: "https://i.ibb.co/z3Ff7hD/CART-O-VERMELHO-COM-ESTRELA.webp",
-  passo3: "https://i.ibb.co/Q7wj3Wbn/PASTA-DOWLOAD.webp",
+  hero: "/images/mockup-680w.webp",
+  heroSrcSet: "/images/mockup-680w.webp 680w, /images/mockup-1020w.webp 1020w",
+  ficha1: "/images/ficha-1-480w.webp",
+  ficha1SrcSet: "/images/ficha-1-480w.webp 480w, /images/ficha-1-720w.webp 720w",
+  ficha2: "/images/ficha-2-480w.webp",
+  ficha2SrcSet: "/images/ficha-2-480w.webp 480w, /images/ficha-2-720w.webp 720w",
+  ficha3: "/images/ficha-3-480w.webp",
+  ficha3SrcSet: "/images/ficha-3-480w.webp 480w, /images/ficha-3-720w.webp 720w",
+  ficha4: "/images/ficha-4-480w.webp",
+  ficha4SrcSet: "/images/ficha-4-480w.webp 480w, /images/ficha-4-720w.webp 720w",
+  ficha5: "/images/ficha-5-480w.webp",
+  ficha5SrcSet: "/images/ficha-5-480w.webp 480w, /images/ficha-5-720w.webp 720w",
+  ficha6: "/images/ficha-6-480w.webp",
+  ficha6SrcSet: "/images/ficha-6-480w.webp 480w, /images/ficha-6-720w.webp 720w",
+  donoOficina: "/images/dono-oficina.webp",
+  avatares: "/images/avatares.webp",
+  tudoReceber: "/images/mockup-680w.webp",
+  bonus1: "/images/bonus-1.webp",
+  bonus2: "/images/bonus-2.webp",
+  bonus3: "/images/bonus-3.webp",
+  bonus4: "/images/bonus-4.webp",
+  bonus5: "/images/bonus-5.webp",
+  bonus6: "/images/bonus-6.webp",
+  planoBasico: "/images/plano-basico.webp",
+  planoCompleto: "/images/mockup-680w.webp",
+  bannerCompleto: "/images/banner-completo.webp",
+  seloGarantia: "/images/selo-garantia.webp",
+  passo1: "/images/passo-1.webp",
+  passo2: "/images/passo-2.webp",
+  passo3: "/images/passo-3.webp",
 };
 
-// ===== IMAGENS DOS DEPOIMENTOS (GERADAS LOCALMENTE) =====
+// ===== IMAGENS DOS DEPOIMENTOS (OTIMIZADAS LOCALMENTE) =====
 const FOTOS_DEPOIMENTOS = {
-  carlos: fotoCarlos,
-  rafael: fotoRafael,
-  jorge: fotoJorge,
+  carlos: "/images/depoimento-carlos.webp",
+  rafael: "/images/depoimento-rafael.webp",
+  jorge: "/images/depoimento-jorge.webp",
 };
 
 // Espaço reservado para o dono inserir pixels/eventos de rastreamento no futuro, se desejar.
@@ -69,12 +75,27 @@ function montarUrlCheckout(urlBase: string): string {
 
 interface ImagemSeguraProps {
   src: string;
+  srcSet?: string;
+  sizes?: string;
+  width: number;
+  height: number;
   alt: string;
   className?: string;
   eager?: boolean;
+  fetchPriority?: "high" | "low" | "auto";
 }
 
-function ImagemSegura({ src, alt, className = "", eager = false }: ImagemSeguraProps) {
+function ImagemSegura({
+  src,
+  srcSet,
+  sizes,
+  width,
+  height,
+  alt,
+  className = "",
+  eager = false,
+  fetchPriority = "low",
+}: ImagemSeguraProps) {
   const [falhou, setFalhou] = useState(false);
 
   if (falhou) {
@@ -92,10 +113,14 @@ function ImagemSegura({ src, alt, className = "", eager = false }: ImagemSeguraP
   return (
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={sizes}
+      width={width}
+      height={height}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
-      referrerPolicy="no-referrer"
+      fetchPriority={fetchPriority}
       onError={() => setFalhou(true)}
       className={className}
     />
@@ -105,26 +130,50 @@ function ImagemSegura({ src, alt, className = "", eager = false }: ImagemSeguraP
 const FICHAS_CARROSSEL = [
   {
     src: IMAGENS.ficha1,
+    srcSet: IMAGENS.ficha1SrcSet,
+    width: 480,
+    height: 678,
+    aspectClass: "aspect-[480/678]",
     alt: "Ficha visual 1 explicando a Nova Reforma Tributária para oficinas mecânicas",
   },
   {
     src: IMAGENS.ficha2,
+    srcSet: IMAGENS.ficha2SrcSet,
+    width: 480,
+    height: 678,
+    aspectClass: "aspect-[480/678]",
     alt: "Ficha visual 2 mostrando comparativo de crédito na nota fiscal para frotas",
   },
   {
     src: IMAGENS.ficha3,
+    srcSet: IMAGENS.ficha3SrcSet,
+    width: 480,
+    height: 699,
+    aspectClass: "aspect-[480/699]",
     alt: "Ficha visual 3 sobre precificação de peça e mão de obra na ordem de serviço",
   },
   {
     src: IMAGENS.ficha4,
+    srcSet: IMAGENS.ficha4SrcSet,
+    width: 480,
+    height: 699,
+    aspectClass: "aspect-[480/699]",
     alt: "Ficha visual 4 detalhando caixa e vencimento do imposto antes do recebimento",
   },
   {
     src: IMAGENS.ficha5,
+    srcSet: IMAGENS.ficha5SrcSet,
+    width: 480,
+    height: 699,
+    aspectClass: "aspect-[480/699]",
     alt: "Ficha visual 5 comparando Simples Nacional puro e regime híbrido",
   },
   {
     src: IMAGENS.ficha6,
+    srcSet: IMAGENS.ficha6SrcSet,
+    width: 480,
+    height: 699,
+    aspectClass: "aspect-[480/699]",
     alt: "Ficha visual 6 com caixa de decisão e cartão Não Faça para a virada de 2027",
   },
 ];
@@ -331,77 +380,8 @@ const LISTA_PLANO_COMPLETO = [
   },
 ];
 
-const PERGUNTAS_FREQUENTES = [
-  {
-    pergunta: "Como recebo as 60 Fichas?",
-    resposta:
-      "Logo após a confirmação do pagamento, você recebe o acesso no seu e-mail. É só baixar o PDF e começar a consultar.",
-  },
-  {
-    pergunta: "Preciso entender de imposto para aproveitar o material?",
-    resposta:
-      "Não. As fichas foram feitas para dono de oficina, não para contador: linguagem direta, comparativos visuais e exemplos com peça, mão de obra, frota e seguradora.",
-  },
-  {
-    pergunta: "O material substitui o meu contador?",
-    resposta:
-      "Não, e nem é a proposta. As fichas te preparam para decidir e para chegar na reunião com o contador sabendo o que perguntar. A decisão final do regime é sempre validada com ele.",
-  },
-  {
-    pergunta: "Serve para oficina que só atende pessoa física?",
-    resposta:
-      "Serve. Quem atende balcão sente a reforma na margem e no caixa: precificação de peça x mão de obra, compras com e sem crédito e a nova nota fiscal estão explicados ficha a ficha.",
-  },
-  {
-    pergunta: "Serve para quem atende frota e seguradora?",
-    resposta:
-      "Serve, e é onde a reforma mais aperta: o módulo do Vazamento 1 explica o crédito da nota e por que sua oficina pode ficar mais cara para a frota sem aumentar o preço.",
-  },
-  {
-    pergunta: "O que muda entre o Plano Básico e o Completo?",
-    resposta:
-      "O Básico traz as 60 fichas. O Completo traz as 60 fichas mais os 6 bônus: calculadora de precificação, simulador Simples puro x híbrido, kit de mensagens, pack imprimível, atualizações de 2027 e planilha de caixa.",
-  },
-  {
-    pergunta: "As planilhas dos bônus já vêm com os impostos preenchidos?",
-    resposta:
-      "Não, de propósito: alíquota e percentual são campos que você ou o seu contador informam, porque variam por oficina e por regime. As fórmulas já vêm prontas e com exemplo ilustrativo etiquetado.",
-  },
-  {
-    pergunta: "Consigo ler no celular dentro da oficina?",
-    resposta:
-      "Sim. O PDF abre no celular, tablet e computador, e o Pack Imprimível do Plano Completo foi feito para imprimir e colar na parede.",
-  },
-  {
-    pergunta: "O material promete economia de imposto?",
-    resposta:
-      "Não promete economia nem crédito garantido. Ele mostra onde o dinheiro pode vazar, como comparar os caminhos e o que decidir com o seu contador, com exemplos ilustrativos etiquetados.",
-  },
-  {
-    pergunta: "E se a regra mudar em 2027?",
-    resposta:
-      "No Plano Completo, o bônus de Atualizações cobre as janelas de março e setembro de 2027: você recebe a revisão do material com o que tiver mudado.",
-  },
-  {
-    pergunta: "Quanto tempo leva para receber o material?",
-    resposta:
-      "O acesso é liberado logo após a confirmação do pagamento, direto no seu e-mail.",
-  },
-  {
-    pergunta: "Posso imprimir o PDF?",
-    resposta:
-      "Pode. As fichas foram desenhadas para leitura na tela e também imprimem bem em A4, para deixar na bancada ou no escritório da oficina.",
-  },
-  {
-    pergunta: "O material possui garantia?",
-    resposta:
-      "Sim, garantia incondicional de 7 dias. Se não ajudar você a se preparar para 2027, basta pedir o reembolso dentro do prazo e devolvemos o valor pago, sem burocracia.",
-  },
-];
-
 export default function App() {
   const [popupAberto, setPopupAberto] = useState(false);
-  const [faqAberta, setFaqAberta] = useState<number | null>(null);
   const urlCheckoutBasico = montarUrlCheckout(CHECKOUT_BASICO);
   const urlCheckoutPopup = montarUrlCheckout(CHECKOUT_POPUP);
   const urlCheckoutCompleto = montarUrlCheckout(CHECKOUT_COMPLETO);
@@ -468,403 +448,261 @@ export default function App() {
     }
   };
 
-  const alternarFaq = (indice: number) => {
-    setFaqAberta((atual) => (atual === indice ? null : indice));
-  };
-
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#12395B] text-white">
       {/* 1. Barra superior */}
-      <div className="w-full bg-[#E5232D] px-4 py-2.5 text-center">
+      <header className="w-full bg-[#E5232D] px-4 py-2.5 text-center">
         <p className="font-display text-xs font-bold uppercase tracking-wider text-white sm:text-sm">
           ⚡ PREPARE SUA OFICINA PARA A REFORMA TRIBUTÁRIA DE 2027
         </p>
-      </div>
+      </header>
 
-      {/* 2. Hero */}
-      <section className="w-full bg-[#12395B] px-4 pt-8 pb-12 sm:pt-12 sm:pb-16">
-        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <h1 className="font-display max-w-3xl text-balance text-2xl font-extrabold uppercase leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px]">
-            60 FICHAS VISUAIS DA NOVA REFORMA TRIBUTÁRIA PARA OFICINAS
-          </h1>
+      <main>
+        {/* 2. Hero */}
+        <section className="w-full bg-[#12395B] px-4 pt-8 pb-12 sm:pt-12 sm:pb-16">
+          <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+            <h1 className="font-display max-w-3xl text-balance text-2xl font-extrabold uppercase leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px]">
+              60 FICHAS VISUAIS DA NOVA REFORMA TRIBUTÁRIA PARA OFICINAS
+            </h1>
 
-          <p className="font-display mt-4 max-w-3xl text-balance text-base font-extrabold uppercase leading-snug text-[#8FE000] sm:text-xl">
-            ENTENDA O QUE MUDA NA SUA ORDEM DE SERVIÇO (O.S.), PRECIFIQUE SEM ERRAR E NÃO PERCA A FROTA EM 2027
-          </p>
+            <p className="font-display mt-4 max-w-3xl text-balance text-base font-extrabold uppercase leading-snug text-[#8FE000] sm:text-xl">
+              ENTENDA O QUE MUDA NA SUA ORDEM DE SERVIÇO (O.S.), PRECIFIQUE SEM ERRAR E NÃO PERCA A FROTA EM 2027
+            </p>
 
-          <div className="mt-7 w-full max-w-2xl">
-            <ImagemSegura
-              src={IMAGENS.hero}
-              alt="Apresentação do material 60 Fichas Visuais da Nova Reforma Tributária para Oficinas"
-              eager
-              className="mx-auto h-auto w-full rounded-2xl object-contain"
-            />
+            <div className="mt-7 aspect-square w-full max-w-2xl">
+              <ImagemSegura
+                src={IMAGENS.hero}
+                srcSet={IMAGENS.heroSrcSet}
+                sizes="(max-width: 640px) 340px, 672px"
+                width={680}
+                height={680}
+                alt="Apresentação do material 60 Fichas Visuais da Nova Reforma Tributária para Oficinas"
+                eager
+                fetchPriority="high"
+                className="mx-auto aspect-square h-auto w-full rounded-2xl object-contain"
+              />
+            </div>
+
+            <p className="mt-7 max-w-2xl text-base leading-relaxed text-white/95 sm:text-lg">
+              A reforma tributária traduzida para a realidade da sua oficina em 60 fichas visuais
+              densas e diretas: peça, mão de obra e crédito na mesma O.S. Você abre no celular,
+              localiza a dúvida do dia e vê a explicação com comparativos, exemplos e a decisão
+              pronta para aplicar — sem juridiquês e sem depender de achismo. Material atualizado para
+              a virada de 2027.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <span className="inline-flex items-center rounded-full bg-[#8FE000] px-4 py-1.5 text-xs font-bold text-[#0B2745] sm:text-sm">
+                Acesso imediato
+              </span>
+              <span className="inline-flex items-center rounded-full bg-[#8FE000] px-4 py-1.5 text-xs font-bold text-[#0B2745] sm:text-sm">
+                100% digital
+              </span>
+            </div>
+
+            <p className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-xs text-white/95 sm:text-sm">
+              <span>receba instantaneamente no seu</span>
+              <span className="inline-flex items-center gap-1 font-medium">
+                <Mail className="h-4 w-4 text-[#8FE000]" aria-hidden="true" />
+                e-mail
+              </span>
+            </p>
+
+            <button
+              type="button"
+              onClick={rolarParaPlanos}
+              className="font-display mt-6 inline-flex min-h-[52px] cursor-pointer items-center justify-center rounded-full bg-[#188536] px-7 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(24,133,54,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#146D2B] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FE000] sm:px-9 sm:text-base"
+            >
+              QUERO ACESSAR MINHAS 60 FICHAS →
+            </button>
+
+            <div className="mt-8 flex flex-col items-center">
+              <ImagemSegura
+                src={IMAGENS.avatares}
+                width={240}
+                height={80}
+                alt="Donos de oficina mecânica e auto center"
+                className="mx-auto aspect-[3/1] h-auto w-[120px] object-contain"
+              />
+              <p className="font-display mt-3 text-sm font-extrabold uppercase tracking-wide text-[#8FE000] sm:text-base">
+                DONOS DE OFICINA, AUTO CENTER E CENTRO AUTOMOTIVO
+              </p>
+              <p className="mt-1 max-w-md text-xs text-white/95 sm:text-sm">
+                que querem decidir o Simples, precificar certo e segurar a frota em 2027
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Veja por dentro */}
+        <section className="w-full bg-[#0B2745] py-12 sm:py-16">
+          <div className="mx-auto max-w-5xl px-4">
+            <h2 className="font-display mx-auto max-w-3xl text-balance text-center text-xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
+              VEJA COMO AS FICHAS EXPLICAM A REFORMA COM COMPARATIVOS E EXEMPLOS NA SUA O.S.
+            </h2>
           </div>
 
-          <p className="mt-7 max-w-2xl text-base leading-relaxed text-white/95 sm:text-lg">
-            A reforma tributária traduzida para a realidade da sua oficina em 60 fichas visuais
-            densas e diretas: peça, mão de obra e crédito na mesma O.S. Você abre no celular,
-            localiza a dúvida do dia e vê a explicação com comparativos, exemplos e a decisão
-            pronta para aplicar — sem juridiquês e sem depender de achismo. Material atualizado para
-            a virada de 2027.
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <span className="inline-flex items-center rounded-full bg-[#8FE000] px-4 py-1.5 text-xs font-bold text-[#0B2745] sm:text-sm">
-              Acesso imediato
-            </span>
-            <span className="inline-flex items-center rounded-full bg-[#8FE000] px-4 py-1.5 text-xs font-bold text-[#0B2745] sm:text-sm">
-              100% digital
-            </span>
-          </div>
-
-          <p className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-xs text-white/90 sm:text-sm">
-            <span>receba instantaneamente no seu</span>
-            <span className="inline-flex items-center gap-1 font-medium">
-              <Mail className="h-4 w-4 text-[#8FE000]" aria-hidden="true" />
-              e-mail
-            </span>
-          </p>
-
-          <button
-            type="button"
-            onClick={rolarParaPlanos}
-            className="font-display mt-6 inline-flex min-h-[52px] cursor-pointer items-center justify-center rounded-full bg-[#35C759] px-7 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(53,199,89,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#2eb850] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FE000] sm:px-9 sm:text-base"
+          <div
+            className="mt-8 min-h-[380px] w-full overflow-hidden pb-2 sm:min-h-[440px] md:min-h-[470px]"
+            aria-label="Carrossel contínuo de fichas visuais"
           >
-            QUERO ACESSAR MINHAS 60 FICHAS →
-          </button>
-
-          <div className="mt-8 flex flex-col items-center">
-            <ImagemSegura
-              src={IMAGENS.avatares}
-              alt="Donos de oficina mecânica e auto center"
-              className="mx-auto h-auto w-full max-w-[120px] object-contain"
-            />
-            <p className="font-display mt-3 text-sm font-extrabold uppercase tracking-wide text-[#8FE000] sm:text-base">
-              DONOS DE OFICINA, AUTO CENTER E CENTRO AUTOMOTIVO
-            </p>
-            <p className="mt-1 max-w-md text-xs text-white/90 sm:text-sm">
-              que querem decidir o Simples, precificar certo e segurar a frota em 2027
-            </p>
+            <div ref={carrosselPistaRef} className="flex w-max will-change-transform">
+              {[0, 1].map((copia) => (
+                <div
+                  key={copia}
+                  ref={copia === 0 ? carrosselPrimeiroGrupoRef : undefined}
+                  aria-hidden={copia === 1}
+                  className="flex shrink-0 items-start gap-4 pr-4 sm:gap-6 sm:pr-6"
+                >
+                  {FICHAS_CARROSSEL.map((ficha, index) => (
+                    <div
+                      key={`${copia}-${index}`}
+                      className={`w-[260px] shrink-0 sm:w-[300px] md:w-[320px] ${ficha.aspectClass}`}
+                    >
+                      <ImagemSegura
+                        src={ficha.src}
+                        srcSet={ficha.srcSet}
+                        sizes="(max-width: 640px) 260px, (max-width: 768px) 300px, 320px"
+                        width={ficha.width}
+                        height={ficha.height}
+                        alt={ficha.alt}
+                        eager={copia === 0 && index === 0}
+                        fetchPriority="low"
+                        className="h-auto w-full rounded-2xl object-contain shadow-lg"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 3. Veja por dentro */}
-      <section className="w-full bg-[#0B2745] py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4">
-          <h2 className="font-display mx-auto max-w-3xl text-balance text-center text-xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
-            VEJA COMO AS FICHAS EXPLICAM A REFORMA COM COMPARATIVOS E EXEMPLOS NA SUA O.S.
-          </h2>
-        </div>
+        {/* 4. O que você encontra */}
+        <section className="w-full bg-[#12395B] px-4 py-12 sm:py-16">
+          <div className="mx-auto max-w-5xl">
+            <h2 className="font-display text-center text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
+              O QUE VOCÊ ENCONTRA NAS 60 FICHAS
+            </h2>
 
-        <div
-          className="mt-8 w-full overflow-hidden pb-2"
-          aria-label="Carrossel contínuo de fichas visuais"
-        >
-          <div ref={carrosselPistaRef} className="flex w-max will-change-transform">
-            {[0, 1].map((copia) => (
-              <div
-                key={copia}
-                ref={copia === 0 ? carrosselPrimeiroGrupoRef : undefined}
-                aria-hidden={copia === 1}
-                className="flex shrink-0 items-start gap-4 pr-4 sm:gap-6 sm:pr-6"
-              >
-                {FICHAS_CARROSSEL.map((ficha, index) => (
-                  <div
-                    key={`${copia}-${index}`}
-                    className="w-[260px] shrink-0 sm:w-[300px] md:w-[320px]"
-                  >
-                    <ImagemSegura
-                      src={ficha.src}
-                      alt={ficha.alt}
-                      eager
-                      className="h-auto w-full rounded-2xl object-contain shadow-lg"
-                    />
+            <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-5">
+                <div className="aspect-[680/907] overflow-hidden rounded-2xl shadow-xl">
+                  <ImagemSegura
+                    src={IMAGENS.donoOficina}
+                    width={680}
+                    height={907}
+                    alt="Dono de oficina consultando as fichas visuais da reforma tributária"
+                    className="h-auto w-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-6 lg:col-span-7">
+                {BLOCOS_O_QUE_ENCONTRA.map((bloco, idx) => (
+                  <div key={idx} className="space-y-1.5">
+                    <h3 className="font-display text-lg font-extrabold text-[#8FE000] sm:text-xl">
+                      {bloco.titulo}
+                    </h3>
+                    <p className="text-base leading-relaxed text-white/95">{bloco.texto}</p>
                   </div>
                 ))}
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. O que você encontra */}
-      <section className="w-full bg-[#12395B] px-4 py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-center text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
-            O QUE VOCÊ ENCONTRA NAS 60 FICHAS
-          </h2>
-
-          <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl shadow-xl">
-                <ImagemSegura
-                  src={IMAGENS.donoOficina}
-                  alt="Dono de oficina consultando as fichas visuais da reforma tributária"
-                  className="h-auto w-full object-cover"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-6 lg:col-span-7">
-              {BLOCOS_O_QUE_ENCONTRA.map((bloco, idx) => (
-                <div key={idx} className="space-y-1.5">
-                  <h3 className="font-display text-lg font-extrabold text-[#8FE000] sm:text-xl">
-                    {bloco.titulo}
-                  </h3>
-                  <p className="text-base leading-relaxed text-white/95">{bloco.texto}</p>
-                </div>
-              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 5. Organize sua oficina */}
-      <section className="w-full bg-[#F7F7F7] px-4 py-12 text-[#0B2745] sm:py-16">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <h2 className="font-display text-2xl font-extrabold uppercase leading-tight text-[#0B2745] sm:text-3xl">
-            ORGANIZE SUA OFICINA PARA 2027
-          </h2>
+        {/* 5. Organize sua oficina */}
+        <section className="w-full bg-[#F7F7F7] px-4 py-12 text-[#0B2745] sm:py-16">
+          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            <h2 className="font-display text-2xl font-extrabold uppercase leading-tight text-[#0B2745] sm:text-3xl">
+              ORGANIZE SUA OFICINA PARA 2027
+            </h2>
 
-          <p className="mt-6 text-base leading-relaxed text-[#0B2745] sm:text-lg">
-            Tenha em um único material os 6 módulos da reforma para oficinas, com explicações
-            visuais, exemplos e uma sequência organizada de decisão. Pare de perder tempo procurando
-            resposta solta na internet enquanto o concorrente se prepara.
-          </p>
-
-          <p className="mt-4 text-base leading-relaxed text-[#0B2745] sm:text-lg">
-            Com as fichas separadas por assunto, você abre o PDF, localiza a dúvida do momento e
-            confere a explicação antes de precificar, emitir a nota ou responder a frota. Decida com
-            o material aberto do lado, não no chute.
-          </p>
-
-          <button
-            type="button"
-            onClick={rolarParaPlanos}
-            className="font-display mt-8 inline-flex min-h-[52px] cursor-pointer items-center justify-center rounded-full bg-[#35C759] px-7 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(53,199,89,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#2eb850] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2745] sm:px-9 sm:text-base"
-          >
-            QUERO GARANTIR MEU ACESSO →
-          </button>
-        </div>
-      </section>
-
-      {/* 6. Para quem é */}
-      <section className="w-full bg-[#12395B] px-4 py-12 sm:py-16">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="font-display mx-auto max-w-2xl text-balance text-center text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
-            ESTE MATERIAL FOI DESENVOLVIDO PARA QUEM DESEJA
-          </h2>
-
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
-            {PARA_QUEM_E.map((item, idx) => (
-              <div
-                key={idx}
-                className="flex items-start gap-3.5 rounded-2xl border-2 border-[#8FE000] bg-[#0B2745]/55 p-6 shadow-md"
-              >
-                <span
-                  className="mt-0.5 shrink-0 text-xl font-extrabold leading-none text-[#8FE000]"
-                  aria-hidden="true"
-                >
-                  ✓
-                </span>
-                <p className="text-base leading-relaxed text-white">{item}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Tudo o que você vai receber */}
-      <section className="w-full bg-[#0B2745] px-4 py-12 sm:py-16">
-        <div className="mx-auto flex max-w-3xl flex-col items-center">
-          <h2 className="font-display text-center text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
-            TUDO O QUE VOCÊ VAI RECEBER
-          </h2>
-
-          <div className="mt-8 w-full rounded-2xl bg-white p-6 text-[#0B2745] shadow-2xl sm:p-10">
-            <div className="flex flex-col items-center text-center">
-              <span className="inline-flex items-center rounded-full bg-[#E5232D] px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
-                ACESSO IMEDIATO
-              </span>
-
-              <h3 className="font-display mt-3 text-xl font-extrabold text-[#0B2745] sm:text-2xl">
-                Acesso imediato ao material completo
-              </h3>
-
-              <div className="mt-6 w-full max-w-md">
-                <ImagemSegura
-                  src={IMAGENS.tudoReceber}
-                  alt="Visão geral das 60 Fichas Visuais da Nova Reforma Tributária para Oficinas"
-                  className="mx-auto h-auto w-full rounded-xl object-contain"
-                />
-              </div>
-
-              <p className="mt-6 text-base font-bold text-[#0B2745] sm:text-lg">
-                60 Fichas Visuais da Nova Reforma Tributária para Oficinas
-              </p>
-            </div>
-
-            <ul className="mt-6 space-y-2.5 text-left text-sm text-[#0B2745] sm:text-base">
-              {LISTA_TUDO_QUE_RECEBE.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 leading-snug">
-                  <span className="shrink-0" aria-hidden="true">
-                    ✅
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <p className="font-display mt-8 text-center text-base font-extrabold uppercase tracking-wide text-[#0B2745] sm:text-lg">
-              ENTENDA, DECIDA E APLIQUE
+            <p className="mt-6 text-base leading-relaxed text-[#0B2745] sm:text-lg">
+              Tenha em um único material os 6 módulos da reforma para oficinas, com explicações
+              visuais, exemplos e uma sequência organizada de decisão. Pare de perder tempo procurando
+              resposta solta na internet enquanto o concorrente se prepara.
             </p>
+
+            <p className="mt-4 text-base leading-relaxed text-[#0B2745] sm:text-lg">
+              Com as fichas separadas por assunto, você abre o PDF, localiza a dúvida do momento e
+              confere a explicação antes de precificar, emitir a nota ou responder a frota. Decida com
+              o material aberto do lado, não no chute.
+            </p>
+
+            <button
+              type="button"
+              onClick={rolarParaPlanos}
+              className="font-display mt-8 inline-flex min-h-[52px] cursor-pointer items-center justify-center rounded-full bg-[#188536] px-7 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(24,133,54,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#146D2B] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2745] sm:px-9 sm:text-base"
+            >
+              QUERO GARANTIR MEU ACESSO →
+            </button>
           </div>
+        </section>
 
-          <button
-            type="button"
-            onClick={rolarParaPlanos}
-            className="font-display mt-8 inline-flex min-h-[52px] cursor-pointer items-center justify-center rounded-full bg-[#35C759] px-7 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(53,199,89,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#2eb850] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FE000] sm:px-9 sm:text-base"
-          >
-            QUERO RECEBER MINHAS 60 FICHAS →
-          </button>
+        {/* 6. Para quem é */}
+        <section className="w-full bg-[#12395B] px-4 py-12 sm:py-16">
+          <div className="mx-auto max-w-4xl">
+            <h2 className="font-display mx-auto max-w-2xl text-balance text-center text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
+              ESTE MATERIAL FOI DESENVOLVIDO PARA QUEM DESEJA
+            </h2>
 
-          <p className="mt-4 max-w-xl text-center text-xs text-white/90 sm:text-sm">
-            Você recebe o acesso após a confirmação do pagamento diretamente no seu e-mail.
-          </p>
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+              {PARA_QUEM_E.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-start gap-3.5 rounded-2xl border-2 border-[#8FE000] bg-[#0B2745]/55 p-6 shadow-md"
+                >
+                  <span
+                    className="mt-0.5 shrink-0 text-xl font-extrabold leading-none text-[#8FE000]"
+                    aria-hidden="true"
+                  >
+                    ✓
+                  </span>
+                  <p className="text-base leading-relaxed text-white">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-          <p className="mt-3 max-w-xl text-center text-sm text-white sm:text-base">
-            E não para por aí... no Plano Completo você também recebe{" "}
-            <strong className="font-extrabold text-[#8FE000]">6 bônus especiais</strong>
-          </p>
-        </div>
-      </section>
+        {/* 7. Tudo o que você vai receber */}
+        <section className="w-full bg-[#0B2745] px-4 py-12 sm:py-16">
+          <div className="mx-auto flex max-w-3xl flex-col items-center">
+            <h2 className="font-display text-center text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
+              TUDO O QUE VOCÊ VAI RECEBER
+            </h2>
 
-      {/* 8. Bônus */}
-      <section className="w-full bg-[#12395B] px-4 py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="font-display mx-auto max-w-2xl text-balance text-center text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
-            BÔNUS DISPONÍVEIS SOMENTE NO PLANO COMPLETO
-          </h2>
+            <div className="mt-8 w-full rounded-2xl bg-white p-6 text-[#0B2745] shadow-2xl sm:p-10">
+              <div className="flex flex-col items-center text-center">
+                <span className="inline-flex items-center rounded-full bg-[#E5232D] px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
+                  ACESSO IMEDIATO
+                </span>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {BONUS_COMPLETO.map((bonus) => (
-              <article
-                key={bonus.numero}
-                className="flex flex-col overflow-hidden rounded-2xl bg-white text-[#0B2745] shadow-xl"
-              >
-                <div className="bg-[#F7F7F7] p-4">
+                <h3 className="font-display mt-3 text-xl font-extrabold text-[#0B2745] sm:text-2xl">
+                  Acesso imediato ao material completo
+                </h3>
+
+                <div className="mt-6 aspect-square w-full max-w-md">
                   <ImagemSegura
-                    src={bonus.imagem}
-                    alt={bonus.alt}
-                    className="mx-auto h-52 w-full rounded-xl object-contain"
+                    src={IMAGENS.tudoReceber}
+                    srcSet={IMAGENS.heroSrcSet}
+                    sizes="(max-width: 640px) 320px, 448px"
+                    width={680}
+                    height={680}
+                    alt="Visão geral das 60 Fichas Visuais da Nova Reforma Tributária para Oficinas"
+                    className="mx-auto aspect-square h-auto w-full rounded-xl object-contain"
                   />
                 </div>
 
-                <div className="flex flex-1 flex-col p-6">
-                  <div>
-                    <span className="inline-flex items-center rounded-full bg-[#E5232D] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
-                      BÔNUS #{bonus.numero}
-                    </span>
-                  </div>
-
-                  <h3 className="font-display mt-3 text-xl font-extrabold text-[#0B2745]">
-                    {bonus.titulo}
-                  </h3>
-
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#0B2745]/90 sm:text-base">
-                    {bonus.descricao}
-                  </p>
-
-                  <p className="mt-4 text-sm font-semibold text-[#0B2745] tabular-nums sm:text-base">
-                    Valor: <span className="line-through opacity-70">{bonus.valor}</span> ·{" "}
-                    <strong className="font-extrabold text-[#35C759]">GRÁTIS</strong>
-                  </p>
-
-                  <p className="mt-2 text-xs text-[#0B2745]/75">
-                    Bônus incluso apenas no plano completo
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. Depoimentos */}
-      <section className="w-full bg-[#0B2745] px-4 py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-center text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
-            QUEM JÁ ESTÁ SE PREPARANDO
-          </h2>
-          <p className="mt-2 text-center text-sm text-white/90 sm:text-base">
-            Donos de oficina que abriram o material e já sabem onde a reforma aperta
-          </p>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {DEPOIMENTOS.map((dep, idx) => (
-              <article
-                key={idx}
-                className="flex flex-col items-center rounded-2xl bg-white p-6 text-center text-[#0B2745] shadow-xl"
-              >
-                <div className="h-20 w-20 overflow-hidden rounded-full border-2 border-[#12395B]/15">
-                  <ImagemSegura
-                    src={dep.foto}
-                    alt={dep.alt}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-
-                <p className="mt-4 text-lg tracking-widest text-amber-400" aria-label="5 estrelas">
-                  ★★★★★
+                <p className="mt-6 text-base font-bold text-[#0B2745] sm:text-lg">
+                  60 Fichas Visuais da Nova Reforma Tributária para Oficinas
                 </p>
-
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-[#0B2745]/95 sm:text-base">
-                  "{dep.texto}"
-                </p>
-
-                <p className="mt-4 text-sm font-extrabold text-[#0B2745]">{dep.autor}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. Planos */}
-      <section id="planos" className="w-full bg-[#12395B] px-4 py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl">
-          <p className="font-display text-center text-xs font-extrabold uppercase tracking-wider text-[#8FE000] sm:text-sm">
-            PREPARE SUA OFICINA PARA 2027
-          </p>
-
-          <h2 className="font-display mx-auto mt-2 max-w-3xl text-balance text-center text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
-            ESCOLHA COMO VOCÊ QUER SE PREPARAR PARA A REFORMA!
-          </h2>
-
-          <p className="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-center text-xs text-white/90 sm:text-sm">
-            <span>receba instantaneamente no seu</span>
-            <span className="inline-flex items-center gap-1 font-medium">
-              <Mail className="h-4 w-4 text-[#8FE000]" aria-hidden="true" />
-              e-mail
-            </span>
-          </p>
-
-          <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
-            {/* Plano Básico */}
-            <div className="flex flex-col items-center rounded-2xl bg-white p-6 text-center text-[#0B2745] shadow-xl sm:p-8">
-              <h3 className="font-display text-2xl font-extrabold text-[#0B2745]">Plano Básico</h3>
-
-              <div className="mt-5 w-full max-w-xs">
-                <ImagemSegura
-                  src={IMAGENS.planoBasico}
-                  alt="Capa do Plano Básico: 60 Fichas Visuais da Nova Reforma Tributária para Oficinas"
-                  className="mx-auto h-auto w-full rounded-xl object-contain"
-                />
               </div>
 
-              <ul className="mt-6 w-full space-y-2.5 text-left text-sm text-[#0B2745] sm:text-base">
-                {LISTA_PLANO_BASICO.map((item, idx) => (
+              <ul className="mt-6 space-y-2.5 text-left text-sm text-[#0B2745] sm:text-base">
+                {LISTA_TUDO_QUE_RECEBE.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2.5 leading-snug">
                     <span className="shrink-0" aria-hidden="true">
                       ✅
@@ -874,258 +712,411 @@ export default function App() {
                 ))}
               </ul>
 
-              <p className="mt-3 w-full text-left text-xs text-[#0B2745]/55">
-                Sem os 6 bônus e sem as atualizações de 2027.
+              <p className="font-display mt-8 text-center text-base font-extrabold uppercase tracking-wide text-[#0B2745] sm:text-lg">
+                ENTENDA, DECIDA E APLIQUE
               </p>
-
-              <p className="mt-6 text-base font-semibold text-[#0B2745]/60 line-through tabular-nums">
-                R$ 29,90
-              </p>
-              <p className="font-display mt-1 text-4xl font-black text-[#35C759] tabular-nums sm:text-5xl">
-                R$ 17,90
-              </p>
-              <p className="mt-1 text-xs text-[#0B2745]/80 tabular-nums sm:text-sm">
-                ou 3x de R$ 6,47 no cartão
-              </p>
-
-              <button
-                type="button"
-                onClick={() => setPopupAberto(true)}
-                className="font-display mt-6 inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-[#35C759] px-6 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(53,199,89,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#2eb850] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2745] sm:text-base"
-              >
-                QUERO O PLANO BÁSICO
-              </button>
             </div>
 
-            {/* Plano Completo */}
-            <div className="flex flex-col overflow-hidden rounded-2xl border-4 border-[#8FE000] bg-white text-[#0B2745] shadow-2xl">
-              <ImagemSegura
-                src={IMAGENS.bannerCompleto}
-                alt="Banner Plano Completo com todos os bônus"
-                className="h-auto w-full object-cover"
-              />
+            <button
+              type="button"
+              onClick={rolarParaPlanos}
+              className="font-display mt-8 inline-flex min-h-[52px] cursor-pointer items-center justify-center rounded-full bg-[#188536] px-7 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(24,133,54,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#146D2B] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FE000] sm:px-9 sm:text-base"
+            >
+              QUERO RECEBER MINHAS 60 FICHAS →
+            </button>
 
-              <div className="flex flex-col items-center p-6 text-center sm:p-8">
-                <span className="inline-flex items-center rounded-full bg-[#E5232D] px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
-                  ⭐ Melhor opção
-                </span>
+            <p className="mt-4 max-w-xl text-center text-xs text-white/95 sm:text-sm">
+              Você recebe o acesso após a confirmação do pagamento diretamente no seu e-mail.
+            </p>
 
-                <h3 className="font-display mt-3 text-2xl font-extrabold text-[#0B2745]">
-                  Plano Completo
-                </h3>
+            <p className="mt-3 max-w-xl text-center text-sm text-white sm:text-base">
+              E não para por aí... no Plano Completo você também recebe{" "}
+              <strong className="font-extrabold text-[#8FE000]">6 bônus especiais</strong>
+            </p>
+          </div>
+        </section>
 
-                <p className="mt-1 text-sm font-bold text-[#35C759] sm:text-base">
-                  ✓ Todos os bônus inclusos
-                </p>
+        {/* 8. Bônus */}
+        <section className="w-full bg-[#12395B] px-4 py-12 sm:py-16">
+          <div className="mx-auto max-w-5xl">
+            <h2 className="font-display mx-auto max-w-2xl text-balance text-center text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
+              BÔNUS DISPONÍVEIS SOMENTE NO PLANO COMPLETO
+            </h2>
 
-                <div className="mt-5 w-full max-w-xs">
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+              {BONUS_COMPLETO.map((bonus) => (
+                <article
+                  key={bonus.numero}
+                  className="flex flex-col overflow-hidden rounded-2xl bg-white text-[#0B2745] shadow-xl"
+                >
+                  <div className="flex justify-center bg-[#F7F7F7] p-4">
+                    <div className="aspect-square h-52 w-52">
+                      <ImagemSegura
+                        src={bonus.imagem}
+                        width={420}
+                        height={420}
+                        alt={bonus.alt}
+                        className="h-full w-full rounded-xl object-contain"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-6">
+                    <div>
+                      <span className="inline-flex items-center rounded-full bg-[#E5232D] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
+                        BÔNUS #{bonus.numero}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display mt-3 text-xl font-extrabold text-[#0B2745]">
+                      {bonus.titulo}
+                    </h3>
+
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-[#0B2745]/95 sm:text-base">
+                      {bonus.descricao}
+                    </p>
+
+                    <p className="mt-4 text-sm font-semibold text-[#0B2745] tabular-nums sm:text-base">
+                      Valor: <span className="line-through opacity-80">{bonus.valor}</span> ·{" "}
+                      <strong className="font-extrabold text-[#15803D]">GRÁTIS</strong>
+                    </p>
+
+                    <p className="mt-2 text-xs text-[#0B2745]/80">
+                      Bônus incluso apenas no plano completo
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 9. Depoimentos */}
+        <section className="cv-below-fold w-full bg-[#0B2745] px-4 py-12 sm:py-16">
+          <div className="mx-auto max-w-5xl">
+            <h2 className="font-display text-center text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
+              QUEM JÁ ESTÁ SE PREPARANDO
+            </h2>
+            <p className="mt-2 text-center text-sm text-white/95 sm:text-base">
+              Donos de oficina que abriram o material e já sabem onde a reforma aperta
+            </p>
+
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {DEPOIMENTOS.map((dep, idx) => (
+                <article
+                  key={idx}
+                  className="flex flex-col items-center rounded-2xl bg-white p-6 text-center text-[#0B2745] shadow-xl"
+                >
+                  <div className="aspect-square h-20 w-20 overflow-hidden rounded-full border-2 border-[#12395B]/15">
+                    <ImagemSegura
+                      src={dep.foto}
+                      width={160}
+                      height={160}
+                      alt={dep.alt}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+
+                  <p className="mt-4 text-lg tracking-widest text-[#B45309]" aria-label="5 estrelas">
+                    ★★★★★
+                  </p>
+
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#0B2745] sm:text-base">
+                    "{dep.texto}"
+                  </p>
+
+                  <p className="mt-4 text-sm font-extrabold text-[#0B2745]">{dep.autor}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 10. Planos */}
+        <section id="planos" className="w-full bg-[#12395B] px-4 py-12 sm:py-16">
+          <div className="mx-auto max-w-5xl">
+            <p className="font-display text-center text-xs font-extrabold uppercase tracking-wider text-[#8FE000] sm:text-sm">
+              PREPARE SUA OFICINA PARA 2027
+            </p>
+
+            <h2 className="font-display mx-auto mt-2 max-w-3xl text-balance text-center text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
+              ESCOLHA COMO VOCÊ QUER SE PREPARAR PARA A REFORMA!
+            </h2>
+
+            <p className="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-center text-xs text-white/95 sm:text-sm">
+              <span>receba instantaneamente no seu</span>
+              <span className="inline-flex items-center gap-1 font-medium">
+                <Mail className="h-4 w-4 text-[#8FE000]" aria-hidden="true" />
+                e-mail
+              </span>
+            </p>
+
+            <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+              {/* Plano Básico */}
+              <div className="flex flex-col items-center rounded-2xl bg-white p-6 text-center text-[#0B2745] shadow-xl sm:p-8">
+                <h3 className="font-display text-2xl font-extrabold text-[#0B2745]">Plano Básico</h3>
+
+                <div className="mt-5 aspect-square w-full max-w-xs">
                   <ImagemSegura
-                    src={IMAGENS.planoCompleto}
-                    alt="Pacote Plano Completo: 60 Fichas Visuais mais 6 bônus especiais"
-                    className="mx-auto h-auto w-full rounded-xl object-contain"
+                    src={IMAGENS.planoBasico}
+                    width={640}
+                    height={640}
+                    alt="Capa do Plano Básico: 60 Fichas Visuais da Nova Reforma Tributária para Oficinas"
+                    className="mx-auto aspect-square h-auto w-full rounded-xl object-contain"
                   />
                 </div>
 
                 <ul className="mt-6 w-full space-y-2.5 text-left text-sm text-[#0B2745] sm:text-base">
-                  {LISTA_PLANO_COMPLETO.map((item, idx) =>
-                    item.destaque ? (
-                      <li
-                        key={idx}
-                        className="rounded-lg bg-[#8FE000] px-3 py-2 font-extrabold leading-snug text-[#0B2745]"
-                      >
-                        {item.texto}
-                      </li>
-                    ) : (
-                      <li key={idx} className="flex items-start gap-2.5 leading-snug">
-                        <span className="shrink-0" aria-hidden="true">
-                          ✅
-                        </span>
-                        <span>{item.texto}</span>
-                      </li>
-                    )
-                  )}
+                  {LISTA_PLANO_BASICO.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5 leading-snug">
+                      <span className="shrink-0" aria-hidden="true">
+                        ✅
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
                 </ul>
 
-                <p className="mt-6 text-sm font-extrabold text-[#0B2745] sm:text-base">
-                  Clique no botão abaixo e garanta já o seu! ↓
+                <p className="mt-3 w-full text-left text-xs text-[#0B2745]/75">
+                  Sem os 6 bônus e sem as atualizações de 2027.
                 </p>
 
-                <p className="mt-4 text-base font-semibold text-[#0B2745]/60 line-through tabular-nums">
-                  R$ 59,90
+                <p className="mt-6 text-base font-semibold text-[#0B2745]/75 line-through tabular-nums">
+                  R$ 29,90
                 </p>
-                <p className="font-display mt-1 text-4xl font-black text-[#35C759] tabular-nums sm:text-5xl">
-                  R$ 27,90
+                <p className="font-display mt-1 text-4xl font-black text-[#15803D] tabular-nums sm:text-5xl">
+                  R$ 17,90
                 </p>
-                <p className="mt-1 text-xs text-[#0B2745]/80 tabular-nums sm:text-sm">
-                  ou 3x de R$ 10,08 no cartão
+                <p className="mt-1 text-xs text-[#0B2745]/85 tabular-nums sm:text-sm">
+                  ou 3x de R$ 6,47 no cartão
                 </p>
 
-                <a
-                  href={urlCheckoutCompleto}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-display mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#35C759] px-6 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(53,199,89,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#2eb850] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2745] sm:text-base"
+                <button
+                  type="button"
+                  onClick={() => setPopupAberto(true)}
+                  className="font-display mt-6 inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-[#188536] px-6 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(24,133,54,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#146D2B] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2745] sm:text-base"
                 >
-                  QUERO APROVEITAR
-                </a>
-
-                <p className="mt-3 text-xs text-[#0B2745]/75">7 dias de garantia incondicional</p>
+                  QUERO O PLANO BÁSICO
+                </button>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* 11. Garantia */}
-      <section className="w-full bg-[#12395B] px-4 py-12 sm:py-16">
-        <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-          <div className="w-40 sm:w-44">
-            <ImagemSegura
-              src={IMAGENS.seloGarantia}
-              alt="Selo de Garantia Incondicional de 7 Dias"
-              className="mx-auto h-auto w-full object-contain"
-            />
-          </div>
-
-          <h2 className="font-display mt-5 text-2xl font-extrabold uppercase text-white sm:text-3xl">
-            GARANTIA DE 7 DIAS
-          </h2>
-
-          <p className="mt-2 text-base font-bold text-[#8FE000] sm:text-lg">
-            Seu investimento é totalmente seguro
-          </p>
-
-          <p className="mt-4 text-base leading-relaxed text-white/95 sm:text-lg">
-            Você terá <strong>7 dias para acessar e avaliar o material</strong>. Caso as fichas não
-            ajudem você a entender o que muda na sua oficina, precificar com segurança e se preparar
-            para 2027, basta solicitar o reembolso dentro do prazo da garantia e devolveremos o
-            valor pago. <strong>Sem complicação e sem burocracia.</strong>
-          </p>
-        </div>
-      </section>
-
-      {/* 12. Como funciona o acesso */}
-      <section className="w-full bg-[#F7F7F7] px-4 py-12 text-[#0B2745] sm:py-16">
-        <div className="mx-auto flex max-w-5xl flex-col items-center">
-          <h2 className="font-display text-center text-2xl font-extrabold uppercase leading-tight text-[#0B2745] sm:text-3xl">
-            COMO FUNCIONA O ACESSO:
-          </h2>
-          <p className="mt-1 text-center text-xs font-bold uppercase tracking-wider text-[#0B2745]/75 sm:text-sm">
-            (PASSO A PASSO)
-          </p>
-
-          <div className="mt-8 grid w-full grid-cols-1 gap-6 md:grid-cols-3">
-            <div className="flex flex-col items-center rounded-2xl bg-[#E8F1FA] p-6 text-center shadow-sm">
-              <div className="h-16 w-16">
-                <ImagemSegura
-                  src={IMAGENS.passo1}
-                  alt="Ícone Passo 1: compra segura"
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <h3 className="font-display mt-4 text-lg font-extrabold text-[#0B2745]">Passo 1</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#0B2745] sm:text-base">
-                Você finaliza a compra de forma segura.
-              </p>
-            </div>
-
-            <div className="flex flex-col items-center rounded-2xl bg-[#E8F1FA] p-6 text-center shadow-sm">
-              <div className="h-16 w-16">
-                <ImagemSegura
-                  src={IMAGENS.passo2}
-                  alt="Ícone Passo 2: recebimento imediato por e-mail"
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <h3 className="font-display mt-4 text-lg font-extrabold text-[#0B2745]">Passo 2</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#0B2745] sm:text-base">
-                Recebe o acesso na hora, direto no seu e-mail.
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#0B2745]/80">
-                Liberado logo após a confirmação do pagamento. Celular · Tablet · Computador
-              </p>
-            </div>
-
-            <div className="flex flex-col items-center rounded-2xl bg-[#E8F1FA] p-6 text-center shadow-sm">
-              <div className="h-16 w-16">
-                <ImagemSegura
-                  src={IMAGENS.passo3}
-                  alt="Ícone Passo 3: baixar e visualizar o PDF"
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <h3 className="font-display mt-4 text-lg font-extrabold text-[#0B2745]">Passo 3</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#0B2745] sm:text-base">
-                Baixe e visualize o material.
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#0B2745]/80">
-                Baixar o PDF · Consultar na oficina · Imprimir as páginas
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={rolarParaPlanos}
-            className="font-display mt-8 inline-flex min-h-[52px] cursor-pointer items-center justify-center rounded-full bg-[#35C759] px-8 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(53,199,89,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#2eb850] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2745] sm:px-10 sm:text-base"
-          >
-            QUERO ACESSAR AGORA
-          </button>
-        </div>
-      </section>
-
-      {/* 13. Perguntas frequentes */}
-      <section className="w-full bg-[#12395B] px-4 py-12 sm:py-16">
-        <div className="mx-auto flex max-w-3xl flex-col items-center">
-          <h2 className="font-display text-center text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
-            PERGUNTAS FREQUENTES
-          </h2>
-          <p className="mt-2 text-center text-sm text-white/90 sm:text-base">
-            Tire suas dúvidas antes de garantir o seu material
-          </p>
-
-          <div className="mt-8 w-full space-y-3">
-            {PERGUNTAS_FREQUENTES.map((item, idx) => {
-              const aberta = faqAberta === idx;
-              return (
-                <div key={idx} className="overflow-hidden rounded-2xl bg-white text-[#0B2745] shadow-md">
-                  <button
-                    type="button"
-                    aria-expanded={aberta}
-                    onClick={() => alternarFaq(idx)}
-                    className="flex min-h-[56px] w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#F7F7F7] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#12395B]"
-                  >
-                    <span className="text-sm font-bold text-[#0B2745] sm:text-base">
-                      {item.pergunta}
-                    </span>
-                    <span
-                      className={`shrink-0 text-xl font-bold leading-none text-[#0B2745] transition-transform duration-200 ${
-                        aberta ? "rotate-45" : ""
-                      }`}
-                      aria-hidden="true"
-                    >
-                      +
-                    </span>
-                  </button>
-                  {aberta && (
-                    <div className="border-t border-[#0B2745]/10 px-5 py-4 text-sm leading-relaxed text-[#0B2745]/90 sm:text-base">
-                      {item.resposta}
-                    </div>
-                  )}
+              {/* Plano Completo */}
+              <div className="flex flex-col overflow-hidden rounded-2xl border-4 border-[#8FE000] bg-white text-[#0B2745] shadow-2xl">
+                <div className="aspect-[600/180] w-full">
+                  <ImagemSegura
+                    src={IMAGENS.bannerCompleto}
+                    width={600}
+                    height={180}
+                    alt="Banner Plano Completo com todos os bônus"
+                    className="h-auto w-full object-cover"
+                  />
                 </div>
-              );
-            })}
-          </div>
 
-          <button
-            type="button"
-            onClick={rolarParaPlanos}
-            className="font-display mt-10 inline-flex min-h-[52px] cursor-pointer items-center justify-center rounded-full bg-[#35C759] px-7 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(53,199,89,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#2eb850] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FE000] sm:px-9 sm:text-base"
-          >
-            SIM, QUERO MINHAS 60 FICHAS AGORA! →
-          </button>
-        </div>
-      </section>
+                <div className="flex flex-col items-center p-6 text-center sm:p-8">
+                  <span className="inline-flex items-center rounded-full bg-[#E5232D] px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
+                    ⭐ Melhor opção
+                  </span>
+
+                  <h3 className="font-display mt-3 text-2xl font-extrabold text-[#0B2745]">
+                    Plano Completo
+                  </h3>
+
+                  <p className="mt-1 text-sm font-bold text-[#15803D] sm:text-base">
+                    ✓ Todos os bônus inclusos
+                  </p>
+
+                  <div className="mt-5 aspect-square w-full max-w-xs">
+                    <ImagemSegura
+                      src={IMAGENS.planoCompleto}
+                      srcSet={IMAGENS.heroSrcSet}
+                      sizes="(max-width: 640px) 280px, 320px"
+                      width={680}
+                      height={680}
+                      alt="Pacote Plano Completo: 60 Fichas Visuais mais 6 bônus especiais"
+                      className="mx-auto aspect-square h-auto w-full rounded-xl object-contain"
+                    />
+                  </div>
+
+                  <ul className="mt-6 w-full space-y-2.5 text-left text-sm text-[#0B2745] sm:text-base">
+                    {LISTA_PLANO_COMPLETO.map((item, idx) =>
+                      item.destaque ? (
+                        <li
+                          key={idx}
+                          className="rounded-lg bg-[#8FE000] px-3 py-2 font-extrabold leading-snug text-[#0B2745]"
+                        >
+                          {item.texto}
+                        </li>
+                      ) : (
+                        <li key={idx} className="flex items-start gap-2.5 leading-snug">
+                          <span className="shrink-0" aria-hidden="true">
+                            ✅
+                          </span>
+                          <span>{item.texto}</span>
+                        </li>
+                      )
+                    )}
+                  </ul>
+
+                  <p className="mt-6 text-sm font-extrabold text-[#0B2745] sm:text-base">
+                    Clique no botão abaixo e garanta já o seu! ↓
+                  </p>
+
+                  <p className="mt-4 text-base font-semibold text-[#0B2745]/75 line-through tabular-nums">
+                    R$ 59,90
+                  </p>
+                  <p className="font-display mt-1 text-4xl font-black text-[#15803D] tabular-nums sm:text-5xl">
+                    R$ 27,90
+                  </p>
+                  <p className="mt-1 text-xs text-[#0B2745]/85 tabular-nums sm:text-sm">
+                    ou 3x de R$ 10,08 no cartão
+                  </p>
+
+                  <a
+                    href={urlCheckoutCompleto}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-display mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#188536] px-6 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(24,133,54,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#146D2B] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2745] sm:text-base"
+                  >
+                    QUERO APROVEITAR
+                  </a>
+
+                  <p className="mt-3 text-xs text-[#0B2745]/80">7 dias de garantia incondicional</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 11. Garantia */}
+        <section className="cv-below-fold w-full bg-[#12395B] px-4 py-12 sm:py-16">
+          <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+            <div className="aspect-[200/196] w-40 sm:w-44">
+              <ImagemSegura
+                src={IMAGENS.seloGarantia}
+                width={200}
+                height={196}
+                alt="Selo de Garantia Incondicional de 7 Dias"
+                className="mx-auto h-auto w-full object-contain"
+              />
+            </div>
+
+            <h2 className="font-display mt-5 text-2xl font-extrabold uppercase text-white sm:text-3xl">
+              GARANTIA DE 7 DIAS
+            </h2>
+
+            <p className="mt-2 text-base font-bold text-[#8FE000] sm:text-lg">
+              Seu investimento é totalmente seguro
+            </p>
+
+            <p className="mt-4 text-base leading-relaxed text-white/95 sm:text-lg">
+              Você terá <strong>7 dias para acessar e avaliar o material</strong>. Caso as fichas não
+              ajudem você a entender o que muda na sua oficina, precificar com segurança e se preparar
+              para 2027, basta solicitar o reembolso dentro do prazo da garantia e devolveremos o
+              valor pago. <strong>Sem complicação e sem burocracia.</strong>
+            </p>
+          </div>
+        </section>
+
+        {/* 12. Como funciona o acesso */}
+        <section className="cv-below-fold w-full bg-[#F7F7F7] px-4 py-12 text-[#0B2745] sm:py-16">
+          <div className="mx-auto flex max-w-5xl flex-col items-center">
+            <h2 className="font-display text-center text-2xl font-extrabold uppercase leading-tight text-[#0B2745] sm:text-3xl">
+              COMO FUNCIONA O ACESSO:
+            </h2>
+            <p className="mt-1 text-center text-xs font-bold uppercase tracking-wider text-[#0B2745]/80 sm:text-sm">
+              (PASSO A PASSO)
+            </p>
+
+            <div className="mt-8 grid w-full grid-cols-1 gap-6 md:grid-cols-3">
+              <div className="flex flex-col items-center rounded-2xl bg-[#E8F1FA] p-6 text-center shadow-sm">
+                <div className="aspect-square h-16 w-16">
+                  <ImagemSegura
+                    src={IMAGENS.passo1}
+                    width={128}
+                    height={128}
+                    alt="Ícone Passo 1: compra segura"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <h3 className="font-display mt-4 text-lg font-extrabold text-[#0B2745]">Passo 1</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#0B2745] sm:text-base">
+                  Você finaliza a compra de forma segura.
+                </p>
+              </div>
+
+              <div className="flex flex-col items-center rounded-2xl bg-[#E8F1FA] p-6 text-center shadow-sm">
+                <div className="aspect-square h-16 w-16">
+                  <ImagemSegura
+                    src={IMAGENS.passo2}
+                    width={128}
+                    height={128}
+                    alt="Ícone Passo 2: recebimento imediato por e-mail"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <h3 className="font-display mt-4 text-lg font-extrabold text-[#0B2745]">Passo 2</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#0B2745] sm:text-base">
+                  Recebe o acesso na hora, direto no seu e-mail.
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#0B2745]/85">
+                  Liberado logo após a confirmação do pagamento. Celular · Tablet · Computador
+                </p>
+              </div>
+
+              <div className="flex flex-col items-center rounded-2xl bg-[#E8F1FA] p-6 text-center shadow-sm">
+                <div className="aspect-square h-16 w-16">
+                  <ImagemSegura
+                    src={IMAGENS.passo3}
+                    width={128}
+                    height={128}
+                    alt="Ícone Passo 3: baixar e visualizar o PDF"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <h3 className="font-display mt-4 text-lg font-extrabold text-[#0B2745]">Passo 3</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#0B2745] sm:text-base">
+                  Baixe e visualize o material.
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#0B2745]/85">
+                  Baixar o PDF · Consultar na oficina · Imprimir as páginas
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={rolarParaPlanos}
+              className="font-display mt-8 inline-flex min-h-[52px] cursor-pointer items-center justify-center rounded-full bg-[#188536] px-8 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(24,133,54,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#146D2B] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2745] sm:px-10 sm:text-base"
+            >
+              QUERO ACESSAR AGORA
+            </button>
+          </div>
+        </section>
+
+        {/* 13. Perguntas frequentes */}
+        <section className="cv-below-fold w-full bg-[#12395B] px-4 py-12 sm:py-16">
+          <div className="mx-auto flex max-w-3xl flex-col items-center">
+            <h2 className="font-display text-center text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
+              PERGUNTAS FREQUENTES
+            </h2>
+            <p className="mt-2 text-center text-sm text-white/95 sm:text-base">
+              Tire suas dúvidas antes de garantir o seu material
+            </p>
+
+            <Suspense fallback={<div className="mt-8 min-h-[780px] w-full" aria-hidden="true" />}>
+              <FaqAccordion />
+            </Suspense>
+
+            <button
+              type="button"
+              onClick={rolarParaPlanos}
+              className="font-display mt-10 inline-flex min-h-[52px] cursor-pointer items-center justify-center rounded-full bg-[#188536] px-7 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(24,133,54,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#146D2B] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FE000] sm:px-9 sm:text-base"
+            >
+              SIM, QUERO MINHAS 60 FICHAS AGORA! →
+            </button>
+          </div>
+        </section>
+      </main>
 
       {/* Popup de Oferta (abre somente ao clicar em "QUERO O PLANO BÁSICO") */}
       {popupAberto && (
@@ -1144,7 +1135,7 @@ export default function App() {
               type="button"
               onClick={() => setPopupAberto(false)}
               aria-label="Fechar oferta especial"
-              className="absolute top-3 right-3 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-lg font-bold text-[#0B2745]/70 transition-colors hover:bg-[#F7F7F7] hover:text-[#0B2745] focus-visible:outline-2 focus-visible:outline-[#0B2745]"
+              className="absolute top-3 right-3 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-lg font-bold text-[#0B2745]/80 transition-colors hover:bg-[#F7F7F7] hover:text-[#0B2745] focus-visible:outline-2 focus-visible:outline-[#0B2745]"
             >
               ✕
             </button>
@@ -1160,7 +1151,7 @@ export default function App() {
               LEVE O PLANO COMPLETO POR APENAS R$ 22,90
             </h2>
 
-            <p className="mt-4 text-sm leading-relaxed text-[#0B2745]/95 sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#0B2745] sm:text-base">
               Você escolheu o Plano Básico por R$ 17,90. Por só <strong>R$ 5,00 a mais</strong>, leve
               o <strong>Plano Completo com os 6 bônus</strong> — calculadora de precificação,
               simulador Simples puro x híbrido, kit de mensagens, pack imprimível, atualizações de
@@ -1168,13 +1159,13 @@ export default function App() {
             </p>
 
             <div className="mt-5">
-              <p className="text-base font-semibold text-[#0B2745]/60 line-through tabular-nums">
+              <p className="text-base font-semibold text-[#0B2745]/75 line-through tabular-nums">
                 R$ 27,90
               </p>
-              <p className="font-display mt-0.5 text-4xl font-black text-[#35C759] tabular-nums">
+              <p className="font-display mt-0.5 text-4xl font-black text-[#15803D] tabular-nums">
                 R$ 22,90
               </p>
-              <p className="mt-1 text-xs text-[#0B2745]/80 tabular-nums sm:text-sm">
+              <p className="mt-1 text-xs text-[#0B2745]/85 tabular-nums sm:text-sm">
                 ou 3x de R$ 8,27 no cartão
               </p>
             </div>
@@ -1183,7 +1174,7 @@ export default function App() {
               href={urlCheckoutPopup}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-display mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#35C759] px-6 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(53,199,89,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#2eb850] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2745] sm:text-base"
+              className="font-display mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#188536] px-6 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(24,133,54,0.35)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#146D2B] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2745] sm:text-base"
             >
               SIM, QUERO O COMPLETO POR R$ 22,90
             </a>
@@ -1192,7 +1183,7 @@ export default function App() {
               href={urlCheckoutBasico}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-block py-2 text-xs text-[#0B2745]/75 underline transition-colors hover:text-[#0B2745] sm:text-sm"
+              className="mt-4 inline-block py-2 text-xs text-[#0B2745]/80 underline transition-colors hover:text-[#0B2745] sm:text-sm"
             >
               Não, obrigado. Quero só o Plano Básico por R$ 17,90
             </a>
